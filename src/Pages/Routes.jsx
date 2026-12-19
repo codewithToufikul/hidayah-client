@@ -6,28 +6,28 @@ import Maintenance from "./Maintenance/Maintenance";
 
 // 🔴 SET TO true TO TEMPORARILY SUSPEND THE WEBSITE.
 // 🟢 SET TO false TO RESTORE THE FULL WEBSITE INSTANTLY.
-export const IS_MAINTENANCE_MODE = true;
+export const IS_MAINTENANCE_MODE = false;
 
 export const router = createBrowserRouter(
   IS_MAINTENANCE_MODE
     ? [
-        {
-          path: "*",
-          element: <Maintenance />,
-        },
-      ]
+      {
+        path: "*",
+        element: <Maintenance />,
+      },
+    ]
     : [
-        {
-          path: "/",
-          element: <Home />,
-        },
-        {
-          path: "/login",
-          element: <Login />,
-        },
-        {
-          path: "/register",
-          element: <Register />,
-        },
-      ]
+      {
+        path: "/",
+        element: <Home />,
+      },
+      {
+        path: "/login",
+        element: <Login />,
+      },
+      {
+        path: "/register",
+        element: <Register />,
+      },
+    ]
 );
